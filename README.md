@@ -1,4 +1,4 @@
-# FedSTAR: from-scratch training
+# FedSTAR
 
 Companion code for **Survival Is Not Enough: Trigger-Specific Federated
 Watermarking under Robust Aggregation** (AAAI-27).
@@ -7,7 +7,6 @@ Train FedSTAR on a local, simulated federation using CIFAR-10, CIFAR-100, or
 SVHN with ResNet-18. The provided presets are derived from the submitted
 supplement. The serial runner reuses the training, server aggregation, and
 evaluation routines, but omits other methods, Ray, and auxiliary diagnostics.
-Results need not be bitwise identical to the original runs.
 
 ## Setup
 
@@ -70,12 +69,3 @@ and conditional rates are percentages; Spec is a scale, not a percentage.
 Spec and conditional activation are left blank when there is no exact-key
 success. The verification keys and checkpoints are experiment outputs, not
 included with the public source.
-
-## Scope and checks
-
-Use the code for self-contained benchmark training and verification on models
-you control. The release targets the FedSTAR experimental conditions, not the
-baseline comparison columns. The automated tests exercise all eight server
-rules on a tiny model and run the 400-round schedule with synthetic data.
-Neither the synthetic test nor a short real-data smoke run validates the
-paper's numerical results on a full run.
