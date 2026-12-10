@@ -1,0 +1,79 @@
+seed: 0
+device: cuda
+output_dir: runs/cifar10/experiment
+runtime:
+  torch_num_threads: 1
+  torch_num_interop_threads: 1
+  cudnn_benchmark: true
+  allow_tf32: true
+  matmul_precision: high
+  client_parallelism: 1
+  client_parallel_backend: serial
+  client_actor_num_cpus: 1
+  client_actor_num_gpus: 0.0
+  client_dataloader_num_workers: 0
+  client_dataloader_persistent_workers: false
+  client_dataloader_prefetch_factor: null
+  client_torch_num_threads: 1
+  client_torch_num_interop_threads: 1
+  ray_num_cpus: 1
+  ray_num_gpus: 0
+  ray_log_to_driver: true
+dataset:
+  name: cifar10
+  transform_profile: default
+  root: data/cifar10
+  download: false
+  num_workers: 1
+  pin_memory: true
+  persistent_workers: false
+  prefetch_factor: null
+  batch_size: 64
+  eval_batch_size: 256
+  val_size: 1000
+model:
+  arch: resnet18
+  num_classes: 10
+federated:
+  rounds: 400
+  num_clients: 40
+  clients_per_round: 20
+  local_epochs: 2
+  aggregation: fedavg
+  partition:
+    type: dirichlet
+    alpha: 0.9
+defense:
+  name: fedavg
+  byzantine_f: 1
+  clip_norm: null
+  krum_m: null
+  rfa_iters: 10
+  rfa_eps: 1.0e-6
+  flame_cosine_threshold: 0.0
+  flame_noise_std: 0.0
+  flame_noise_seed: 0
+  mars_top_fraction: 0.05
+  mars_threshold: 0.03
+  mars_aggregation: fedavg
+  mars_eta: 0.8
+  mars_bn_eps: 1.0e-5
+  mars_device: auto
+  mars_spectral_method: gram
+  mars_fallback: fedavg
+optimizer:
+  name: sgd
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+lr_scheduler:
+  name: multistep
+  milestones: [300]
+  gamma: 0.1
+evaluation:
+  eval_every: 10
+  save_every: 0
+  metrics_csv: metrics.csv
+  checkpoint_name: checkpoint_last.pt
+  best_checkpoint_name: checkpoint_best.pt
+  save_checkpoints: true

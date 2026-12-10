@@ -1,0 +1,16 @@
+base: ours_cifar10.yaml
+output_dir: runs/cifar100/ours
+dataset:
+  name: cifar100
+  root: data/cifar100
+  eval_batch_size: 1024
+model:
+  num_classes: 100
+optimizer:
+  lr: 0.02
+watermark:
+  specificity:
+    cover_rate: 0.5
+    cover_loss_weight: 0.5
+upgd:
+  steps: 150

@@ -1,0 +1,91 @@
+base: base_cifar10.yaml
+output_dir: runs/cifar10/ours
+watermark:
+  enabled: true
+  clients: [0]
+  force_participation: false
+  local_epochs: 3
+  lr_multiplier: 1.0
+  target_class: 2
+  label_mode: dirty
+  train_poison_rate: 0.2
+  train_poison_count: null
+  embed_start_round: 100
+  embed_every: 1
+  verify_samples: 1000
+  exclude_target_from_verify: true
+  delta_paths: {}
+  save_deltas: true
+  specificity:
+    enabled: true
+    cover_weighting:
+      mode: exact_target_prob
+      temperature: 1.0
+      stop_gradient: true
+      log_gradient_norm: true
+    candidate_pool:
+      mode: per_base_topk
+      candidates: 10
+      top_k: 3
+    cover_rate: 1.0
+    cover_count: null
+    cover_candidate_mode: non_target
+    cover_label_mode: non_target
+    cover_loss_weight: 1.0
+    sigma: 0.05
+    eval_spec: true
+    spec_steps: 100
+    spec_lr: 0.01
+    spec_max: 1.0
+    eval_spec_start_round: 400
+    eval_spec_interval: 1
+    eval_spec_max_evals: 1
+    key_response:
+      eval_enabled: false
+      eval_radii: []
+      eval_draws: 10
+  layerwise_update_control:
+    enabled: true
+    reference: clean
+    norm_clip_enabled: true
+    max_norm_ratio: 1.2
+    min_reference_norm: 1.0e-6
+    include_buffers: true
+    apply_after_local_epoch: true
+    apply_before_upload: true
+    residual_orthogonal_clip: true
+    max_residual_orthogonal_ratio: 0.8
+    clean_local_epochs: 2
+  target_class_by_client:
+    '0': 2
+upgd:
+  method: pixel_upgd
+  generate_if_missing: true
+  source: global_warmup
+  warmup_rounds: 100
+  data_subset: watermark_client
+  client_id: watermark_client
+  constraint: linf
+  eps: 16
+  eps_is_pixels: true
+  steps: 100
+  step_size: null
+  optimizer: sign
+  lr_schedule: constant
+  loss_mode: ce
+  batch_size: 256
+  augmentation:
+    enabled: true
+    apply_to_local: true
+    profile: color_erase
+    seed: 0
+    color_jitter:
+      brightness: 0.15
+      contrast: 0.15
+      saturation: 0.1
+      hue: 0.02
+    random_erasing:
+      probability: 0.25
+      scale: [0.02, 0.1]
+      ratio: [0.5, 2.0]
+      value: 0.5

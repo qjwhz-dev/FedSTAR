@@ -1,0 +1,9 @@
+base: ours_cifar10.yaml
+output_dir: runs/svhn/ours
+dataset:
+  name: svhn
+  root: data/svhn
+  eval_batch_size: 1024
+  val_size: 5000
+optimizer:
+  lr: 0.02
